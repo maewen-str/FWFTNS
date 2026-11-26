@@ -1,0 +1,35 @@
+#mapid { 
+    height: 70vh;     
+    width: 100%;       
+    border: 5px solid #0056b3;
+    box-sizing: border-box; 
+}
+
+#map-legend {
+    background: white !important; 
+    padding: 12px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+    min-width: 160px;
+    z-index: 1000; 
+}
+
+.legend-item {
+    display: flex !important; 
+    align-items: center !important;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.legend-icon {
+    width: 30px !important;
+    height: 30px !important;
+    margin-right: 12px;
+    display: inline-block !important;
+    background: none !important;     
+    object-fit: contain;
+}

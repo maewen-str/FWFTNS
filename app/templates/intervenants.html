@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Intervenants{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="flex-between-center mb-20">
+        <h1>Intervenants</h1>
+        <a href="{{ url_for('intervenants.ajouter_intervenant') }}" class="btn">+ Nouveau</a>
+    </div>
+
+    <div class="card mb-20">
+        <form method="GET" class="filter-form">
+            <div class="flex-gap-10">
+                <input type="text" name="search" placeholder="Nom ou Compétence (ex: Docker)..." 
+                    value="{{ search_query }}" class="form-control" style="margin:0;">
+                
+                <select name="disponibilite" class="form-control" style="width:auto; margin:0;">
+                    <option value="">-- Tout --</option>
+                    <option value="disponible" {% if filter_dispo == 'disponible' %}selected{% endif %}>Disponible</option>
+                    <option value="indisponible" {% if filter_dispo == 'indisponible' %}selected{% endif %}>Indisponible</option>
+                </select>
+
+                <button type="submit" class="btn">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <table class="data-table mb-20">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Compétences</th>
+                <th>Disponibilité</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in intervenants.items %}
+            <tr>
+                <td>
+                    <strong>{{ i.utilisateur.prenom_utilisateur }} {{ i.utilisateur.nom_utilisateur }}</strong><br>
+                    <small class="text-muted">{{ i.utilisateur.mail_utilisateur }}</small>
+                </td>
+                <td>
+                    {% for m in i.maitrise_details %}
+                        <span class="badge badge-sm">{{ m.competence.nom_competence }} ({{ m.niveau_maitrise }})</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% if i.disponible %}
+                        <span class="badge badge-success">Disponible ({{ i.nb_heures_dispo }}h)</span>
+                    {% else %}
+                        <span class="badge badge-danger">Indisponible</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="flex-gap-10">
+                        <a href="{{ url_for('intervenants.modifier_intervenant', id=i.id_intervenant) }}" class="btn-secondary btn-sm">Modifier</a>
+                        <form action="{{ url_for('intervenants.supprimer_intervenant', id=i.id_intervenant) }}" method="POST" onsubmit="return confirm('Supprimer ?');" class="inline-form">
+                            <button type="submit" class="btn-danger btn-sm">Suppr.</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center p-20">Aucun intervenant trouvé.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="pagination-container">
+        {% if intervenants.has_prev %}
+            <a href="{{ url_for('intervenants.liste_intervenants', page=intervenants.prev_num, search=search_query, disponibilite=filter_dispo) }}" class="btn-secondary">
+                &laquo; Précédent
+            </a>
+        {% endif %}
+
+        <span class="text-muted">Page {{ intervenants.page }} / {{ intervenants.pages }}</span>
+
+        {% if intervenants.has_next %}
+            <a href="{{ url_for('intervenants.liste_intervenants', page=intervenants.next_num, search=search_query, disponibilite=filter_dispo) }}" class="btn-secondary">
+                Suivant &raquo;
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

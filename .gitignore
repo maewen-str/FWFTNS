@@ -1,0 +1,17 @@
+# Python virtual environment
+.venv
+
+# Python cache
+**/__pycache__
+
+# VSCode config
+.vscode
+
+# Private environment variables
+.env
+
+# Uploaded files
+app/static/uploads
+
+.DS_Store
+**/.DS_Store
